@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      text-align: center;
+      width: 90%;
+      max-width: 350px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff3b6f;
+      margin-bottom: 25px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      padding: 14px 22px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #yes {
+      background: #ff3b6f;
+      color: white;
+      font-size: 18px;
+    }
+
+    #no {
+      background: #ddd;
+      position: absolute;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- YES stays fixed and visible -->
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yes" onclick="yesClicked()">Yes 💕</button>
+  </div>
+
+  <!-- NO starts below and runs away -->
+  <button id="no">No 🙃</button>
+
+  <script>
+    let yesSize = 1;
+
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      // YES grows every escape
+      yesSize += 0.15;
+      yesBtn.style.transform = `scale(${yesSize})`;
+    }
+
+    noBtn.addEventListener("touchstart", moveNo);
+    noBtn.addEventListener("mouseover", moveNo);
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1 style="
+          color: white;
+          text-align: center;
+          padding: 40px;
+          font-size: 28px;
+        ">
+          YAY!!! i knew u would say yes 😊💖
+          HAPPY VALENTINES DAY TO U DARSHINI!!
+        </h1>
+      `;
+    }
+
+    // Start NO button clearly BELOW the YES card
+    noBtn.style.left = "50%";
+    noBtn.style.top = "65%";
+    noBtn.style.transform = "translateX(-50%)";
+  </script>
+
+</body>
+</html>
